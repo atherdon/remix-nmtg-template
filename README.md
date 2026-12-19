@@ -17,3 +17,4 @@ src
  - - 
 
  ```
+See [AGENTS.md](AGENTS.md) for a guide for AI agents and contributors: repository map, verified commands, known broken scripts and CI.
