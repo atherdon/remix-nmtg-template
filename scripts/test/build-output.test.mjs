@@ -150,7 +150,11 @@ describe('published tarball', () => {
       encoding: 'utf8',
     });
     assert.equal(res.status, 0, res.stderr);
-    const [info] = JSON.parse(res.stdout);
+    // On some npm versions (e.g. npm 10 on Node 22) the "prepare" build output
+    // is still printed before the JSON, so parse from the first JSON bracket.
+    const start = res.stdout.search(/^\[/m);
+    assert.ok(start >= 0, `no JSON in npm pack output: ${res.stdout}`);
+    const [info] = JSON.parse(res.stdout.slice(start));
     const files = info.files.map((f) => f.path).sort();
     for (const f of ['package.json', 'README.md', 'LICENSE', ...Object.values(BUNDLES)]) {
       assert.ok(files.includes(f), `${f} missing from tarball: ${files.join(', ')}`);
