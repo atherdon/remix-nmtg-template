@@ -149,9 +149,15 @@ module.exports = {
   // ],
 
   // An array of regexp pattern strings that are matched against all test paths, matched tests are skipped
-  // testPathIgnorePatterns: [
-  //   "/node_modules/"
-  // ],
+  // "js version/" holds imported plain JS/TS sources of the nmtg email template.
+  // Its *.spec.ts / *.test.js files are not runnable from the root: there is no
+  // TypeScript setup (no tsconfig, no TS transform), and they import packages
+  // and files that do not exist here (e.g. "typo", "../src/components/socialPanel").
+  // They are excluded so "npm test" runs the tests for this package's "src/".
+  testPathIgnorePatterns: [
+    '/node_modules/',
+    '<rootDir>/js version/',
+  ],
 
   // The regexp pattern or array of patterns that Jest uses to detect test files
   // testRegex: [],
@@ -170,7 +176,9 @@ module.exports = {
 
   // A map from regular expressions to paths to transformers
   transform: {
-    '^.+\\.(js|jsx)?$': '<rootDir>/node_modules/babel-jest',
+    // Custom @babel/core transformer instead of babel-jest: see jest.babel-transform.js
+    // for why (newer babel-preset-jest releases are incompatible with @babel/core 7.20.2).
+    '^.+\\.(js|jsx)?$': '<rootDir>/jest.babel-transform.js',
     '.+\\.(css|styl|less|sass|scss)$': 'jest-transform-css',
   },
 
