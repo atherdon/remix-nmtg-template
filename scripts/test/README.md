@@ -37,3 +37,19 @@ to run `npm run build` first.
 runs these tests on pull requests and pushes to `main`.
 
 See also `docs/architecture.md` for the full description of the build pipeline.
+
+## Legacy outer email document tests
+
+`scripts/test/legacy-outer-document.test.mjs` checks the legacy
+`js version/outer/src/components/` email document: assembly and validation in
+`mainComponent.ts`, head metadata and titles, and the social links panel.
+It uses the installed `typescript` dev dependency to transpile only those
+components, so it needs the dependencies installed but does not need a build.
+The original legacy sources remain unchanged. Run these tests with:
+
+```sh
+node --test scripts/test/legacy-outer-document.test.mjs
+```
+
+The full `node --test scripts/test/*.test.mjs` command and the
+`Build output tests` CI workflow also run them automatically.

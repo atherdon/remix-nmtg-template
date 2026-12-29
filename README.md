@@ -18,3 +18,5 @@ src
 
  ```
 See [AGENTS.md](AGENTS.md) for a guide for AI agents and contributors: repository map, verified commands, known broken scripts and CI.
+
+Additional tests for the legacy email document, head and social links are described in [scripts/test/README.md](scripts/test/README.md#legacy-outer-email-document-tests).
